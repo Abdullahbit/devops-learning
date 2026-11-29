@@ -32,5 +32,7 @@ Key takeaways from this lab.
 
 ## Completed Labs
 
-- [ ] Add your first lab
+- [x] [Lab 01: OverTheWire Bandit (Levels 0–20)](./lab01-overthewire-bandit.md)
+- [x] [Lab 02: SadServers — "Saskatoon": Counting IPs](./lab02-sadservers-saskatoon.md)
+- [x] [Lab 03: SadServers — "Saint John": What Is Writing to This Log File?](./lab03-sadservers-saint-john.md)
 
