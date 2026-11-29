@@ -1,32 +1,31 @@
 # 02 - Bash Scripting
 
-Automate everything. Bash scripting turns repetitive tasks into one-click solutions.
+Automate everything. This folder documents my notes and examples from the CoderCo Bash Scripting module (Lessons 1–35), covering script fundamentals, control flow, modular functions, strict error handling, file I/O, and integrity verification.
 
-## What You'll Learn
+## Completed Notes
 
-- Variables and data types
-- Conditionals (if/else)
-- Loops (for, while)
-- Functions
-- Input/output handling
-- Error handling
-- Script best practices
+- [01 - Bash Basics: Scripts, Variables, Parameters & Arithmetic](./notes/01-bash-basics.md)
+- [02 - Control Flow: Conditionals & Loops](./notes/02-control-flow.md)
+- [03 - Functions, User Input, Data Validation & Piping](./notes/03-functions-and-input.md)
+- [04 - Error Handling, Exit Codes & Debugging](./notes/04-error-handling-and-debugging.md)
+- [05 - Environment Variables, File I/O & Checksums](./notes/05-environment-and-file-io.md)
 
 ## Folder Structure
 
 ```
 02-bash/
-├── notes/       # Your notes from lessons
+├── notes/       # Structured study guides covering lessons 1–35
 ├── labs/        # Completed lab exercises
-└── projects/    # Hands-on projects
+└── projects/    # Hands-on Bash automation projects
 ```
 
-## Suggested Projects
+## Key Skills Practiced
 
-- [ ] Build a deployment script
-- [ ] Create a health check script for services
-- [ ] Automate log cleanup with retention policies
-- [ ] Build a CLI menu system
+- Writing executable scripts with shebangs, variables, positional parameters (`$1`, `"$@"`), and `$(( ... ))` arithmetic
+- Building decision logic and loops (`if`/`elif`/`else`, `while`, `for`, `break`, `continue`)
+- Modularizing scripts with `local` function variables, `read` input, regex validation, and explicit return codes
+- Enforcing fail-fast execution with `set -euo pipefail`, exit codes (`$?`), and targeted debugging (`set -x`/`set +x`)
+- Safely reading files (`while IFS= read -r` vs. `cat | while` subshells), managing `PATH`, and verifying file integrity (`sha256sum`)
 
 ## Resources
 

@@ -29,5 +29,9 @@ When creating a new note, you can use this structure:
 
 ## Your Notes
 
-- [ ] Add your first note
+- [x] [01 - Bash Basics: Scripts, Variables, Parameters & Arithmetic](./01-bash-basics.md)
+- [x] [02 - Control Flow: Conditionals & Loops](./02-control-flow.md)
+- [x] [03 - Functions, User Input, Data Validation & Piping](./03-functions-and-input.md)
+- [x] [04 - Error Handling, Exit Codes & Debugging](./04-error-handling-and-debugging.md)
+- [x] [05 - Environment Variables, File I/O & Checksums](./05-environment-and-file-io.md)
 
