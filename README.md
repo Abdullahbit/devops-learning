@@ -37,8 +37,8 @@ Each module contains:
 
 | Module | Status | Notes | Labs | Projects |
 |--------|--------|-------|------|----------|
-| 01 - Linux | Not Started | 0/0 | 0/0 | 0/0 |
-| 02 - Bash | Not Started | 0/0 | 0/0 | 0/0 |
+| 01 - Linux | Completed | 5 | 3 | 0 |
+| 02 - Bash | Completed | 5 | 0 | 0 |
 | 03 - Git | Not Started | 0/0 | 0/0 | 0/0 |
 | 04 - Networking | Not Started | 0/0 | 0/0 | 0/0 |
 | 05 - Docker | Not Started | 0/0 | 0/0 | 0/0 |
