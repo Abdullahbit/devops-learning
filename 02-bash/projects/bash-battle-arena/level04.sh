@@ -21,4 +21,4 @@ copy_files(){
 
 } 
 
-copy_files ./AArena 
+copy_files "$1"

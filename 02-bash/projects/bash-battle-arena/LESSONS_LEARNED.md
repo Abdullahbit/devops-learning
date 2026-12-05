@@ -1,0 +1,36 @@
+# Bash Battle Arena — Mistakes & Lessons Learned
+
+A raw log of the dumb bugs, syntax errors, and "aha!" moments I hit while solving Levels 1–15 on an AWS EC2 instance.
+
+---
+
+## Level 1: Accidentally Turning Commands Into Folders
+- **What happened:** Ran `./level01.sh`, did `ls -la`, and somehow had directories literally named `,` and `touch`, plus `Arena/` had a link count of `5` (meaning my `.txt` files were actually folders too).
+- **Why:** `mkdir -p` and `touch` ended up on the same line, so `mkdir` treated `touch` and the filenames as directory names. Also put `bash-battle-arena/` in the repo root at first instead of `02-bash/projects/`.
+- **Fix:** Cleaned up with `rm -rf , touch Arena`, moved the project to `02-bash/projects/bash-battle-arena/`, and kept `mkdir -p` and `touch` on separate lines.
+
+## Level 2: Fighting C-Style `for` Loop Syntax & `echo`
+- **What happened:** Wrote `for counter ((counter=0; ...))` and `echo "$counter"\n`.
+- **Why:** Mixed up Bash's list-loop syntax (`for x in ...`) with the C-style arithmetic loop (`for ((...))`), started counting from `0` instead of `1`, and forgot `echo` already adds a newline (`\n` outside quotes just prints a literal `n`).
+- **Fix:** Dropped the extra `counter` before `((`, started at `1`, removed `\n` and extra `;`s, and added `set -euo pipefail`.
+
+## Level 3: `$1` Unbound Variable, `[[ ]]` Spaces & `-eq` vs `-f`
+- **What happened (3 bugs in one level):**
+  1. Hit `line 5: $1: unbound variable` because `set -u` caught me referencing `$1` without passing an argument.
+  2. Hit `[[Arena/hero.txt: No such file or directory` because I didn't put spaces after `[[` (Bash glued `[[` to the path and looked for a command with that name).
+  3. Tried checking `[[ $file_path -eq Arena/hero.txt ]]` and got `syntax error near -eq`.
+  4. Also `cd Arena` and ran `./level03.sh`, forgetting `./` means *current directory* (`../level03.sh` from inside `Arena`).
+- **Why / Takeaway:**
+  - `-eq` is strictly for **integers**, `==` is for **strings in memory**, and neither checks the hard drive.
+  - To check if a file actually exists on disk, you need `-f` (`if [[ -f "$file_path" ]]; then`), with spaces inside `[[ ... ]]`.
+  - Always test **both** paths (`hero.txt` missing AND `hero.txt` present).
+
+## Level 4: Idempotency Traps, Hardcoding & Strict Mode Placement
+- **What happened (3 design/syntax traps):**
+  1. Used plain `mkdir Backup` without `-p`, which breaks the script on the second run (`File exists`) because `set -e` immediately kills execution on any non-zero exit code.
+  2. Accepted `$1` into `local files_path="$1"` and checked `[[ -d $files_path ]]`, but accidentally hardcoded `cp Arena/*.txt` inside the `if` block instead of using the variable (and forgot quotes around `$files_path` inside `[[ ]]`).
+  3. Put `set -euo pipefail` inside the function instead of at the top of the script, and didn't guard against an empty directory (where `*.txt` matches nothing and triggers `set -e`).
+- **Why / Takeaway:**
+  - Never delete `-e` just to silence errors—make commands **idempotent** instead (use `mkdir -p` so re-running the script safely succeeds).
+  - Always quote variables (`"$files_path"`) to handle spaces in paths, and don't hardcode paths after accepting them as arguments (`./level04.sh ./Arena` with `${1:-}` fallback).
+  - Put `set -euo pipefail` right under the shebang (`#!/bin/bash`) so it governs the entire script, and handle empty glob matches gracefully (`2>/dev/null || echo ...`).
