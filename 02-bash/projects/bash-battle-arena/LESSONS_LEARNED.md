@@ -34,3 +34,13 @@ A raw log of the dumb bugs, syntax errors, and "aha!" moments I hit while solvin
   - Never delete `-e` just to silence errors—make commands **idempotent** instead (use `mkdir -p` so re-running the script safely succeeds).
   - Always quote variables (`"$files_path"`) to handle spaces in paths, and don't hardcode paths after accepting them as arguments (`./level04.sh ./Arena` with `${1:-}` fallback).
   - Put `set -euo pipefail` right under the shebang (`#!/bin/bash`) so it governs the entire script, and handle empty glob matches gracefully (`2>/dev/null || echo ...`).
+
+## Level 5: Boss Battle 1 — Scope, Relative Paths & `&&` Traps
+- **What happened (3 bugs before getting it clean):**
+  1. Wrote `ls Battlefield && Archive`, thinking `&&` groups arguments for `ls` (Bash actually tried to run `Archive` as a separate command).
+  2. Defined `local the_file="knight.txt"` inside the function—missing the `Battlefield/` directory prefix—and then passed `"$the_file"` outside the function where the `local` variable doesn't exist (`unbound variable` under `set -u`).
+  3. Almost forgot `-p` on `mkdir Battlefield` and `mkdir Archive`, which would have broken idempotency on re-runs.
+- **Why / Takeaway:**
+  - `&&` chains **commands**, not arguments (`ls Battlefield Archive` needs just a space).
+  - `local` variables strictly live inside their function scope—don't reference them at the bottom of the script when calling the function.
+  - Always match the exact relative path (`Battlefield/knight.txt`) where `touch` created the file, and put `ls` *after* `fi` so directory contents print regardless of whether the file was moved on an earlier run.
