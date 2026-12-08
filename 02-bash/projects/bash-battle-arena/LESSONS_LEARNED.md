@@ -53,3 +53,11 @@ A raw log of the dumb bugs, syntax errors, and "aha!" moments I hit while solvin
 - **Why / Takeaway:**
   - Use `-z` (`[[ -z "$file_name" ]]`) to check for an empty string, and wrap CLI arguments in `"${1:-}"` when passing them to a function so `set -u` doesn't kill the script when no argument is given.
   - `wc -l file` prints `count filename`, while `wc -l < file` feeds the file via `stdin` and outputs the clean number only—super handy when capturing counts into variables.
+
+## Level 7: File Sorting by Size, Path Gluing & `stderr` Redirection
+- **What happened (2 main traps):**
+  1. Wrote `ls -l *.txt "$file_path"` with a space between the glob and the path—Bash treated them as two separate arguments, looking for `*.txt` in the current directory (failing with `No such file or directory`) and then listing *everything* inside `./Arena` (including non-`.txt` files).
+  2. Forgot `-Sr` initially (`ls -l` sorts alphabetically by default, which hid the bug while all files were `0` bytes) and didn't guard against empty directories failing under `set -e`.
+- **Why / Takeaway:**
+  - Glue the glob directly onto the quoted directory variable (`"$file_path"/*.txt`)—keep `"$file_path"` quoted for spaces, but leave `*.txt` outside quotes so Bash actually expands the wildcard.
+  - Combine `-lSr` (`-S` sorts largest-first, `-r` reverses to smallest-first) and append `2>/dev/null || echo ...` (`2>` redirects `stderr` to `/dev/null`, and `||` acts as an "otherwise" fallback that returns exit code `0` so `set -e` doesn't kill the script).
