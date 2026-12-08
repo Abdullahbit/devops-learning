@@ -44,3 +44,12 @@ A raw log of the dumb bugs, syntax errors, and "aha!" moments I hit while solvin
   - `&&` chains **commands**, not arguments (`ls Battlefield Archive` needs just a space).
   - `local` variables strictly live inside their function scope—don't reference them at the bottom of the script when calling the function.
   - Always match the exact relative path (`Battlefield/knight.txt`) where `touch` created the file, and put `ls` *after* `fi` so directory contents print regardless of whether the file was moved on an earlier run.
+
+## Level 6: Argument Parsing, `wc -l`, and Function Scopes
+- **What happened (3 bugs before getting it clean):**
+  1. Tried checking for an empty argument with `[[ "$file_name" -eq " " ]]`—which fails because `-eq` is only for integers and `" "` is a space character, not an empty string—and accidentally flipped the `if/else` branches.
+  2. Passed bare `$1` to `check_lines $1` at the bottom of the script, which crashed with `$1: unbound variable` under `set -u` before ever reaching the `if` check inside the function.
+  3. Didn't realize at first that functions have their own isolated `$1` scope, so passing `"${1:-}"` when calling the function is what bridges the CLI argument into the function.
+- **Why / Takeaway:**
+  - Use `-z` (`[[ -z "$file_name" ]]`) to check for an empty string, and wrap CLI arguments in `"${1:-}"` when passing them to a function so `set -u` doesn't kill the script when no argument is given.
+  - `wc -l file` prints `count filename`, while `wc -l < file` feeds the file via `stdin` and outputs the clean number only—super handy when capturing counts into variables.
