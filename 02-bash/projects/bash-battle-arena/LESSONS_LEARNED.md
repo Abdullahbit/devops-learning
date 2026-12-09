@@ -61,3 +61,11 @@ A raw log of the dumb bugs, syntax errors, and "aha!" moments I hit while solvin
 - **Why / Takeaway:**
   - Glue the glob directly onto the quoted directory variable (`"$file_path"/*.txt`)—keep `"$file_path"` quoted for spaces, but leave `*.txt` outside quotes so Bash actually expands the wildcard.
   - Combine `-lSr` (`-S` sorts largest-first, `-r` reverses to smallest-first) and append `2>/dev/null || echo ...` (`2>` redirects `stderr` to `/dev/null`, and `||` acts as an "otherwise" fallback that returns exit code `0` so `set -e` doesn't kill the script).
+
+## Level 8: Multi-File Log Searching with `grep -l` & Argument Ordering
+- **What happened (2 quick bugs):**
+  1. Swapped `$1` and `$2` inside the function compared to how I called it (`search_script "lit" "./test.log"`), so `grep` ended up searching for `"./test.log"` inside a directory named `"lit"`.
+  2. Because `2>/dev/null` hid `grep`'s real error message, it silently fell back to `"no matching .log files found"`, which hid the swapped arguments at first.
+- **Why / Takeaway:**
+  - `grep -l` prints **only the filenames** containing a match instead of every matching line, and returns exit code `1` when nothing matches—so `|| echo ...` is essential under `set -e`.
+  - Always double-check positional parameter order (`$1` vs `$2`) between the function definition and the function call, and remember `2>/dev/null` hides syntax/path errors while debugging.
