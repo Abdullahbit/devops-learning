@@ -69,3 +69,13 @@ A raw log of the dumb bugs, syntax errors, and "aha!" moments I hit while solvin
 - **Why / Takeaway:**
   - `grep -l` prints **only the filenames** containing a match instead of every matching line, and returns exit code `1` when nothing matches—so `|| echo ...` is essential under `set -e`.
   - Always double-check positional parameter order (`$1` vs `$2`) between the function definition and the function call, and remember `2>/dev/null` hides syntax/path errors while debugging.
+
+
+## Level 9: Real-Time Directory Monitoring with `inotifywait` & `while read`
+- **What happened (3 hurdles before getting it clean):**
+  1. The reference solution used macOS's `fswatch`, which wasn't available on Ubuntu EC2—installed `inotify-tools` to use Linux's native `inotifywait` instead.
+  2. Missed a space between `--format '%w%f'` and `Arena`, causing `inotifywait` to treat them as one string and fail with `No files specified to watch!`.
+  3. Put an accidental space in `date + '%Y-%m-%d %H:%M:%S'` inside the `if` branch, which would break under `set -e`, and initially forgot to call the function at the bottom of the script.
+- **Why / Takeaway:**
+  - `inotifywait -m -r -e create,modify,delete --format '%w%f'` streams clean file paths continuously into a `| while read -r event` loop without burning CPU.
+  - Checking `[[ -e "$event" ]]` inside the loop cleanly separates creation/modification (file still exists on disk) from deletion (file is gone), and `>>` appends timestamped logs without overwriting history.
