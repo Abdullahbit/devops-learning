@@ -79,3 +79,12 @@ A raw log of the dumb bugs, syntax errors, and "aha!" moments I hit while solvin
 - **Why / Takeaway:**
   - `inotifywait -m -r -e create,modify,delete --format '%w%f'` streams clean file paths continuously into a `| while read -r event` loop without burning CPU.
   - Checking `[[ -e "$event" ]]` inside the loop cleanly separates creation/modification (file still exists on disk) from deletion (file is gone), and `>>` appends timestamped logs without overwriting history.
+
+## Level 10 (Boss Battle 2): Nested Loops, Random Ranges & Selective File Moving
+- **What tripped me up:**
+  1. In nested loops, the inner counter needs to start at `1` (`j=1`) instead of `$i`, and print `$j` (line number) instead of `$i` (file number).
+  2. `if` checks command exit statuses directly (`if grep -q ...`), not inside `[[ ... ]]` (which is only for string/number/file tests).
+  3. Running `mv "$parent_dir"/*.txt` inside a single `if` moves **all** files if even one matches—looping `for file in "$parent_dir"/*.txt` isolates each file so only matching ones get moved.
+  4. Putting an `else` inside the `for` loop prints the "not found" message once per file (5 times) instead of once overall, and `grep -l` prints the filename a second time alongside `echo` compared to silent `grep -q`.
+- **Why / Takeaway:**
+  - `$((RANDOM % 11 + 10))` maps random integers cleanly into the `[10, 20]` range, and pairing `for file in dir/*.txt` with `if grep -q` is the standard Bash pattern for conditional file routing.
