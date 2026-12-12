@@ -87,4 +87,12 @@ A raw log of the dumb bugs, syntax errors, and "aha!" moments I hit while solvin
   3. Running `mv "$parent_dir"/*.txt` inside a single `if` moves **all** files if even one matches—looping `for file in "$parent_dir"/*.txt` isolates each file so only matching ones get moved.
   4. Putting an `else` inside the `for` loop prints the "not found" message once per file (5 times) instead of once overall, and `grep -l` prints the filename a second time alongside `echo` compared to silent `grep -q`.
 - **Why / Takeaway:**
-  - `$((RANDOM % 11 + 10))` maps random integers cleanly into the `[10, 20]` range, and pairing `for file in dir/*.txt` with `if grep -q` is the standard Bash pattern for conditional file routing.
+  - `$((RANDOM % 11 + 10))` maps random integers cleanly into the `[10, 20]` range, and pairing `for file in dir/*.txt` with `if grep -q` is the standard Bash pattern for conditional file routing. 
+
+## Level 11: Automated Disk Space Report (`du`, `awk`, Numeric Comparisons)
+- **What tripped me up:**
+  1. Left a space after `=` without command substitution (`local disk_usage= du ...`), which left the variable empty and printed `du` directly to stdout instead of capturing it in `$(...)`.
+  2. Forgot `[[ ... ]]` and `;` around `-gt` (`if $disk_usage -gt $threshold then`)—unlike commands like `grep`, numeric comparison operators require test brackets `[[ ... ]]` and a separator before `then`.
+  3. Switched from `du -sm` (megabytes) to `du -sk` (kilobytes) so small test directories show clear integer differences against the threshold.
+- **Why / Takeaway:**
+  - `du -sk "$dir" | awk '{print $1}'` extracts a clean integer size for a directory, and `[[ $disk_usage -gt $threshold ]]` handles integer threshold checks cleanly inside Bash functions.
