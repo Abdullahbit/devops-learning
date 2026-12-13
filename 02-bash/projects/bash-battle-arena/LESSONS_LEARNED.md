@@ -96,3 +96,33 @@ A raw log of the dumb bugs, syntax errors, and "aha!" moments I hit while solvin
   3. Switched from `du -sm` (megabytes) to `du -sk` (kilobytes) so small test directories show clear integer differences against the threshold.
 - **Why / Takeaway:**
   - `du -sk "$dir" | awk '{print $1}'` extracts a clean integer size for a directory, and `[[ $disk_usage -gt $threshold ]]` handles integer threshold checks cleanly inside Bash functions.
+
+## Level 12: Configuration File Parser (`IFS` & `while read`)
+- **What tripped me up:**
+  1. Initially wrote `/config.txt` with a leading slash, which points to the root filesystem `/` instead of the current working directory (`./config.txt` or `"$file_path"`).
+  2. Real config files often include blank lines or `#` comments, which print stray `=` signs unless skipped inside the loop.
+- **Why / Takeaway:**
+  - Setting `IFS='='` scoped directly to `while IFS='=' read -r key value` splits each `KEY=VALUE` line into two clean variables without altering global shell behavior, and `[[ -z "$key" || "$key" == \#* ]] && continue` safely filters out empty lines and comments.
+
+## Level 13: Backup Script with Rotation (`cp -r`, `ls -1t`, `tail -n +6`, `xargs`)
+- **What tripped me up:**
+  1. Passed three space-separated paths to `cp -r` (`"$to_backup" "$backup_dir" backup_...`) instead of joining the destination directory and timestamped folder name into one path (`"$backup_dir/backup_..."`).
+  2. Put an accidental space after `+` in `date + '%Y-%m-%d_%H-%M-%S'` and forgot `mkdir -p "$backup_dir"` before copying.
+  3. Learned why `${1:-Arena}` (default parameter expansion) prevents `set -u` (`unbound variable`) crashes when running scripts without arguments while keeping them reusable.
+- **Why / Takeaway:**
+  - `ls -1t "$backup_dir" | tail -n +6 | xargs -I {} rm -rf "$backup_dir/{}"` lists backups newest-first, skips the top 5, and safely deletes any older backups to cap disk usage.
+
+## Level 14: User-Friendly Menu Script (`while true`, `read -rp`, `case`)
+- **What tripped me up:**
+  1. Placed `$` in front of the variable name during declaration (`local $user_entry`) and input capture (`read -rp "..." $user_entry`). In Bash, omit `$` when naming/writing to a variable, and use `$` only when reading its value (`"$user_entry"`).
+  2. Forgot to wrap the menu prompt and `case` block inside a `while true; do ... done` loop, which caused the script to exit after a single choice instead of looping until option `4` (`exit 0`).
+- **Why / Takeaway:**
+  - Combining `while true`, `read -rp`, and `case "$choice" in ... esac` is the cleanest pattern for building persistent, interactive CLI menus in Bash.
+
+## Level 15: Boss Battle 3 — Interactive System Admin Menu + Backup Rotation + Config Parser
+- **What tripped me up:**
+  1. Initially omitted `exit 0` inside option `5)`, which kept the `while true` menu looping instead of exiting.
+  2. Forgot to close the `menu_with_backup` function with `}` and invoke it at the bottom of the script.
+  3. Under `set -e`, redirecting from a missing `settings.conf` in option `4)` aborted the script immediately until the config file was created (or guarded with `[[ -f "settings.conf" ]]`).
+- **Why / Takeaway:**
+  - Combined `while true`, `read -rp`, `case ... esac`, `IFS='='` config parsing, and `ls -1t | tail -n +4 | xargs -I {} rm -rf` backup rotation (keeping the last 3 copies) into a single reusable CLI administration tool.
