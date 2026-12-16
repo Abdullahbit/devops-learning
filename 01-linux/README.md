@@ -1,6 +1,6 @@
 # 01 - Linux Fundamentals
 
-Linux is the foundation of DevOps—most servers, containers, and cloud infrastructure run on Linux. This folder documents my notes and hands-on lab solutions from the CoderCo Linux module, OverTheWire Bandit (Levels 0–20), and SadServers troubleshooting scenarios.
+Linux is the foundation of DevOps most servers, containers, and cloud infrastructure run on Linux. This folder documents my notes and hands-on lab solutions from the CoderCo Linux module, OverTheWire Bandit (Levels 0–20), and SadServers troubleshooting scenarios.
 
 ## Completed Notes
 
