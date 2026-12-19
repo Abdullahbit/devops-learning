@@ -1,0 +1,8 @@
+# Runtime playground directories generated while testing Bash Battle Arena
+Arena/
+Backup/
+Battlefield/
+Archive/
+Arena_Boss/
+Victory_Archive/
+*.log

@@ -15,5 +15,5 @@ project-name/
 
 ## Your Projects
 
-- [ ] Add your first project
+- [x] [Bash Battle Arena (Levels 1–15)](./bash-battle-arena/README.md) — 15 progressive Bash automation scripts + [Lessons Learned](./bash-battle-arena/LESSONS_LEARNED.md)
 
