@@ -87,6 +87,14 @@ set +x
 # cat nonexistentfile | grep "something"
 ```
 
+## Real-World Gotchas & Patterns (From Bash Battle Arena)
+
+- **Always place `set -euo pipefail` at the top of the script** (right below `#!/bin/bash`), never buried inside a single function.
+- **Make commands idempotent instead of dropping `set -e`:** Plain `mkdir Backup` crashes on the second run (`File exists`) under `set -e`; use `mkdir -p Backup` so scripts can be re-run safely.
+- **Avoid `unbound variable` crashes on optional CLI arguments:** Use parameter expansion defaults like `"${1:-}"` or `"${1:-Arena}"` before validating with `[[ -z ... ]]`.
+- **Handle expected non-zero exit codes with `||`:** Commands like `grep` (no match) or globs with no `.txt` files return exit code `1` and will trigger `set -e` unless handled with `|| echo "No matches found"`.
+- **Watch out for `2>/dev/null` while debugging:** Silencing `stderr` hides real bugs (like swapped `$1`/`$2` arguments or typos in paths). Temporarily remove `2>/dev/null` when a command isn't behaving as expected!
+
 ## What I Learned
 
 By default, Bash keeps running even after a command fails or a variable is misspelled—which is dangerous in DevOps automation. Using explicit checks (`[[ -f ... ]]`, `command -v`, `$?`) alongside `set -euo pipefail` ensures scripts fail fast and predictably, while `set -x` / `set +x` lets you debug specific sections cleanly.

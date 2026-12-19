@@ -58,6 +58,15 @@ sudo mv greet.sh /usr/local/bin/
 greet.sh
 ```
 
+## Real-World Gotchas & Patterns (From Bash Battle Arena)
+
+- **Separate commands on their own lines:** Putting `mkdir -p Arena` and `touch ...` on the same line without `;` or a newline makes `mkdir` treat `touch` and the filenames as directory names.
+- **`&&` chains commands, not arguments:** Write `ls Battlefield Archive` (space-separated arguments), not `ls Battlefield && Archive` (which tries to execute `Archive` as a command).
+- **Quoting paths with wildcards:** Quote the directory variable so spaces don't break, but keep the glob **outside** quotes so Bash expands it: `"$dir"/*.txt` (not `"$dir/*.txt"` and not `*.txt "$dir"`).
+- **No spaces in `date` format flag:** Write `date +'%Y-%m-%d_%H-%M-%S'` (an accidental space after `+` breaks the command under `set -e`).
+- **Random number in a range (`[min, max]`):** Use `$((RANDOM % 11 + 10))` to generate a random integer between `10` and `20`.
+- **No `\n` needed with `echo`:** `echo` appends a newline automatically; an unquoted `\n` after `echo "$var"` prints a literal `n`.
+
 ## What I Learned
 
 A clean Bash script starts with `#!/bin/bash`, clear comments, and `chmod +x`. Replacing hardcoded values with variables, positional parameters (`$1`, `$2`, `"$@"`), and `$(( ... ))` arithmetic turns one-off commands into reusable CLI tools that can be placed in `/usr/local/bin` to run from anywhere.

@@ -97,6 +97,15 @@ search_logs() {
 get_file_count "./"
 ```
 
+## Real-World Gotchas & Patterns (From Bash Battle Arena)
+
+- **No `$` when declaring or capturing a variable:** Write `local choice` and `read -rp "Enter choice: " choice` — only prepend `$` when **reading** the value (`"$choice"`).
+- **Functions have isolated `$1` and `local` scopes:**
+  - A `local` variable declared inside a function does **not** exist outside it.
+  - `$1` inside a function is the *function's* first argument, not the script's—bridge CLI args safely using `"${1:-}"` (or a default like `"${1:-Arena}"`) so `set -u` doesn't abort before your validation runs.
+- **Check empty strings with `-z`:** Use `[[ -z "$file_name" ]]` instead of `-eq " "` (which compares integers against a space character).
+- **Clean line counts with `wc -l < "$file"`:** Redirecting via `<` outputs just the integer count (`4`) instead of `4 filename.txt`, making it clean to capture in variables.
+
 ## What I Learned
 
 Breaking scripts into modular functions with `local` variables keeps code clean and maintainable. Always validate user input before acting on it and return explicit status codes (`0` vs. `1`), because callers and CI/CD pipelines rely on exit codes to know whether a step succeeded.

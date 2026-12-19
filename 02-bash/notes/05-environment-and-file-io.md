@@ -122,6 +122,34 @@ compare_checksum() {
 }
 ```
 
+## Real-World Sysadmin & File I/O Patterns (From Bash Battle Arena)
+
+- **Parsing `KEY=VALUE` config files (skipping blanks & `#` comments):**
+  ```bash
+  while IFS='=' read -r key value; do
+      [[ -z "$key" || "$key" == \#* ]] && continue
+      echo "Key: $key | Value: $value"
+  done < "$config_file"
+  ```
+- **Sorting files by size (smallest → largest):** `ls -lSr "$dir"/*.txt` (`-S` sorts largest-first, `-r` reverses).
+- **Searching logs for matching filenames vs. silent checks:** `grep -l` prints only matching filenames; `grep -q` stays silent and sets only the exit code (ideal inside `if grep -q ...; then`).
+- **Directory disk usage threshold check:** `du -sk "$dir" | awk '{print $1}'` returns a clean integer (in KB) ready for `[[ "$usage" -gt "$threshold" ]]`. *(Remember `$(...)` for command substitution — never `var= du ...`!)*
+- **Real-time directory monitoring on Linux (`inotifywait`):**
+  ```bash
+  inotifywait -m -r -e create,modify,delete --format '%w%f' "$watch_dir" | while read -r event; do
+      if [[ -e "$event" ]]; then
+          echo "$(date +'%Y-%m-%d %H:%M:%S') - Created/Modified: $event" >> changes.log
+      else
+          echo "$(date +'%Y-%m-%d %H:%M:%S') - Deleted: $event" >> changes.log
+      fi
+  done
+  ```
+- **Backup rotation (keep newest `N` backups, delete older ones):**
+  ```bash
+  # Keep the 5 most recent backups and remove anything from line 6 onward
+  ls -1t "$backup_dir" | tail -n +6 | xargs -I {} rm -rf "$backup_dir/{}"
+  ```
+
 ## What I Learned
 
 Mastering environment variables (`PATH`, `~/.zshrc`/`~/.bashrc`), safe file reading (`while IFS= read -r ... done < "$file"` instead of `cat | while` subshells), `>` vs. `>>` redirection, and `sha256sum` integrity checks gives you the essential building blocks for reliable DevOps scripts and fail-fast CI/CD pipelines.

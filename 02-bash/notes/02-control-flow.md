@@ -101,6 +101,28 @@ for ((i=1; i<=5; i++)); do
 done
 ```
 
+## Real-World Gotchas & Patterns (From Bash Battle Arena)
+
+- **Know your comparison types:**
+  - `-eq`, `-ne`, `-gt`, `-lt` → **integers only** (`[[ "$usage" -gt "$threshold" ]]`)
+  - `==`, `!=`, `-z` → **strings in memory** (`[[ -z "$arg" ]]`)
+  - `-f`, `-d`, `-e` → **actual files/directories on disk** (`[[ -f "$file_path" ]]`)
+- **Direct command exit codes vs. `[[ ... ]]`:** `if` tests any command's exit code directly (`if grep -q "Victory" "$file"; then`) — do **not** wrap commands like `grep` inside `[[ ... ]]`.
+- **Spaces around `[[` and `]]` are mandatory:** `[[` is a Bash keyword, not punctuation (`[[$var` glues into one invalid command name).
+- **C-style `for` loop syntax:** Never put a variable name before `((` (`for ((i=1; i<=10; i++)); do`, not `for i ((...))`), and reset inner counters cleanly in nested loops (`j=1`).
+- **Interactive CLI menu pattern (`while true` + `case`):** Wrap a `read -rp` prompt and `case "$choice" in ... esac` inside `while true; do ... done`, with an explicit `exit 0` option to break out cleanly:
+  ```bash
+  while true; do
+      read -rp "Choose an option (1-4): " choice
+      case "$choice" in
+          1) df -h ;;
+          2) uptime ;;
+          4) exit 0 ;;
+          *) echo "Invalid option." ;;
+      esac
+  done
+  ```
+
 ## What I Learned
 
 Conditionals (`if`/`elif`/`else`) and loops (`while`, `for`) are the core of Bash automation. Paying attention to Bash syntax rules—especially spaces around brackets `[ ... ]`, quoting variables, and knowing when to use `break` vs. `continue`—prevents subtle scripting bugs.
