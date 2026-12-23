@@ -39,7 +39,7 @@ Each module contains:
 |--------|--------|-------|------|----------|
 | 01 - Linux | Completed | 5 | 3 | 0 |
 | 02 - Bash | Completed | 5 | 0 | 1 |
-| 03 - Git | Not Started | 0/0 | 0/0 | 0/0 |
+| 03 - Git | Completed | 5 | 2 | 0 |
 | 04 - Networking | Not Started | 0/0 | 0/0 | 0/0 |
 | 05 - Docker | Not Started | 0/0 | 0/0 | 0/0 |
 | 06 - AWS | Not Started | 0/0 | 0/0 | 0/0 |
