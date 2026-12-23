@@ -32,5 +32,6 @@ Key takeaways from this lab.
 
 ## Completed Labs
 
-- [ ] Add your first lab
+- [x] [Git Workflows Lab (`git-lab/`)](./git-lab/README.md) — Merge conflicts, Pull Requests (#1 & #2), `git revert`, interactive rebase, and `git cherry-pick`
+- [x] [Git Mistakes & Lessons Learned](./LESSONS_LEARNED.md) — Hands-on troubleshooting log (Ghost Gitlink, `--autostash`, `rebase -i`, `pre-commit`)
 

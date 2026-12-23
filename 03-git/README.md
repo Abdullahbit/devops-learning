@@ -1,47 +1,38 @@
-# 03 - Git
+# 03 - Git & GitHub
 
-Version control is a non-negotiable skill. Every company uses Git.
+Version control is a non-negotiable DevOps skill. This folder documents my advanced Git & GitHub notes, hands-on branching/recovery labs (`git-lab/`), and real troubleshooting takeaways built on an AWS EC2 Ubuntu instance.
 
-## What You'll Learn
+## Completed Notes
 
-- Repository basics (init, clone)
-- Staging and committing
-- Branching and merging
-- Handling merge conflicts
-- Working with remotes
-- Git workflows (GitFlow, trunk-based)
-- Collaboration with PRs
+- [01 - Merging, Rebasing & Undoing Changes](./notes/01-merging-rebasing-and-undoing.md)
+- [02 - Collaboration, Pull Requests & Trunk-Based Development](./notes/02-collaboration-and-trunk-based-dev.md)
+- [03 - Commit Hygiene, `.gitignore` & Pre-Commit Automation](./notes/03-commit-hygiene-and-pre-commit.md)
+- [04 - Git at Scale, Monorepos, Submodules vs. Subtrees & GitOps](./notes/04-git-at-scale-and-gitops.md)
+- [05 - Git Security & Secrets Hygiene](./notes/05-git-security-and-secrets-hygiene.md)
+
+## Completed Labs
+
+- [Git Workflows Lab (`git-lab/`)](./labs/git-lab/README.md) — Merge conflict resolution, PR merges, `git revert`, interactive rebase/squash, and `git cherry-pick`
+- [Mistakes & Lessons Learned](./labs/LESSONS_LEARNED.md) — Raw troubleshooting log covering Ghost Gitlinks, `--autostash`, stuck interactive rebases, and `pre-commit` auto-stash mechanics
 
 ## Folder Structure
 
 ```
 03-git/
-├── notes/       # Your notes from lessons
-├── labs/        # Completed lab exercises
-└── projects/    # Hands-on projects
+├── notes/       # 5 structured study guides covering advanced Git, scale & security
+├── labs/        # Hands-on git-lab/ sandbox + LESSONS_LEARNED.md
+└── projects/    # Git workflow projects
 ```
 
-## Suggested Projects
+## Key Skills Practiced
 
-- [ ] Create a repo with a proper branching strategy
-- [ ] Simulate and resolve merge conflicts
-- [ ] Set up branch protection rules
-- [ ] Create a PR template
-
-## Key Commands
-
-```bash
-git status          # Check current state
-git add .           # Stage changes
-git commit -m ""    # Commit with message
-git push            # Push to remote
-git pull            # Pull from remote
-git branch          # List branches
-git checkout -b     # Create and switch branch
-git merge           # Merge branches
-```
+- Safe history management (`git merge`, `git rebase -i`, `git stash`, `git restore`, `git reset`, `git revert`, `git cherry-pick`, `git reflog`)
+- Team workflows: Pull Requests, resolving merge conflicts, Trunk-Based Development, and Conventional Commits
+- Automation & security: `.pre-commit-config.yaml`, 3-layer secrets hygiene (`TruffleHog`, `git-secrets`, `git filter-repo`)
+- Git at organizational scale: Monorepos, Sparse Checkout, Selective Builds, Git LFS, Submodules vs. Subtrees, Governance & GitOps (Kubernetes / Argo CD / Flux)
 
 ## Resources
 
 - [Git Documentation](https://git-scm.com/doc)
 - [GitHub Flow](https://docs.github.com/en/get-started/quickstart/github-flow)
+- [pre-commit Framework](https://pre-commit.com/)

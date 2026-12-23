@@ -29,5 +29,9 @@ When creating a new note, you can use this structure:
 
 ## Your Notes
 
-- [ ] Add your first note
+- [x] [01 - Merging, Rebasing & Undoing Changes](./01-merging-rebasing-and-undoing.md)
+- [x] [02 - Collaboration, Pull Requests & Trunk-Based Development](./02-collaboration-and-trunk-based-dev.md)
+- [x] [03 - Commit Hygiene, `.gitignore` & Pre-Commit Automation](./03-commit-hygiene-and-pre-commit.md)
+- [x] [04 - Git at Scale, Monorepos, Submodules vs. Subtrees & GitOps](./04-git-at-scale-and-gitops.md)
+- [x] [05 - Git Security & Secrets Hygiene](./05-git-security-and-secrets-hygiene.md)
 
