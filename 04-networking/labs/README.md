@@ -1,36 +1,7 @@
-# Labs
+# Networking Labs & Troubleshooting
 
-Document your completed labs here.
-
-## Template
-
-When documenting a lab, include:
-
-```markdown
-# Lab: [Lab Name]
-
-## Objective
-
-What was the goal?
-
-## Commands Used
-
-(the commands you ran)
-
-## Output
-
-(what happened)
-
-## Challenges
-
-Any issues you hit and how you solved them.
-
-## What I Learned
-
-Key takeaways from this lab.
-```
+Hands-on troubleshooting logs and operational takeaways from the Networking module.
 
 ## Completed Labs
 
-- [ ] Add your first lab
-
+- [x] [Mistakes & Lessons Learned](./LESSONS_LEARNED.md) — Debugging `Connection timed out` vs. `Connection refused`, Windows PowerShell `curl` aliasing, subdomain `NXDOMAIN` vs. `CNAME`, ephemeral EC2 IPs, and cloud screenshot sanitization.

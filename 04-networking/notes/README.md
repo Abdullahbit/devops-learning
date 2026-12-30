@@ -1,33 +1,11 @@
-# Notes
+# Networking Notes
 
-Add your notes here as you progress through this module.
+Structured technical notes covering network fundamentals, CIDR subnetting, DNS architecture, cloud VPC routing, and Linux connectivity debugging.
 
-## Template
+## Completed Notes
 
-When creating a new note, you can use this structure:
-
-```markdown
-# Topic Name
-
-## Key Concepts
-
-- Point 1
-- Point 2
-
-## Commands
-
-`command` - what it does
-
-## Examples
-
-(code examples)
-
-## What I Learned
-
-(your own summary)
-```
-
-## Your Notes
-
-- [ ] Add your first note
-
+- [01 - OSI Model, TCP/IP & Transport Protocols](./01-osi-tcpip-and-protocols.md)
+- [02 - IP Addressing, CIDR Subnetting & NAT](./02-ip-addressing-cidr-and-nat.md)
+- [03 - DNS Hierarchy, Records & Resolution](./03-dns-hierarchy-and-resolution.md)
+- [04 - Routing Protocols & Cloud-Native VPC Networking](./04-routing-and-cloud-vpcs.md)
+- [05 - Network Troubleshooting Toolkit](./05-network-troubleshooting-toolkit.md)
