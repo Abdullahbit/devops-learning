@@ -1,19 +1,7 @@
-# Projects
+# Networking Projects
 
-Build hands-on projects to reinforce your learning.
+Hands-on cloud networking builds documenting DNS delegation, Linux socket verification, firewall rules, and HTTP delivery.
 
-## Project Structure
+## Completed Projects
 
-Each project should have:
-
-```
-project-name/
-├── README.md       # What it does, how to run it
-├── script.sh       # Your code (or main file)
-└── examples/       # Example outputs (optional)
-```
-
-## Your Projects
-
-- [ ] Add your first project
-
+- [Custom Domain, Cloudflare DNS & NGINX on AWS EC2](./domain-ec2-nginx-dns/README.md) — Registered `abzbit.uk`, configured Cloudflare Authoritative DNS (`A` + `CNAME` records), locked down AWS EC2 Security Group rules, and verified NGINX (`1.28.3`) end-to-end across Layers 3–7.
